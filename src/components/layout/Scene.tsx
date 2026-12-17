@@ -40,6 +40,7 @@ export default function Scene({
   order,
   id,
   keepOnMobile = false,
+  flow = false,
 }: {
   children: ReactNode;
   /** extra scroll length, in viewport heights, for scroll-driven interiors */
@@ -54,11 +55,16 @@ export default function Scene({
    * frame would clip a tall stacked layout — see Scene.module.css.
    */
   keepOnMobile?: boolean;
+  /**
+   * Allow tall non-pinned sections to scroll naturally past 100svh without
+   * clipping their bottom area, while keeping paint order above prior scenes.
+   */
+  flow?: boolean;
 }) {
   return (
     <>
       <div
-        className={`${styles.hold} ${keepOnMobile ? styles.keepFrame : ""}`}
+        className={`${styles.hold} ${keepOnMobile ? styles.keepFrame : ""} ${flow ? styles.flow : ""}`}
         data-scene={id ?? String(order)}
         style={{ zIndex: order }}
       >

@@ -10,7 +10,7 @@ const About = () => {
 
   const getImageUrl = (image) => {
     if (!image) return null;
-    return image.startsWith('http') ? image : `http://localhost:8000${image}`;
+    return image.startsWith('http') || image.startsWith('/images/') ? image : `http://localhost:8000${image}`;
   };
 
   const profileImage = getImageUrl(about.profile_image);

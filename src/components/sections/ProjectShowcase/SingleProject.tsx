@@ -12,7 +12,7 @@ export default function SingleProject({ project, index }: { project: any, index:
   
   // Resolve image URL
   const imageUrl = project.image 
-    ? (project.image.startsWith('http') ? project.image : `http://localhost:8000${project.image}`) 
+    ? (project.image.startsWith('http') || project.image.startsWith('/images/') ? project.image : `http://localhost:8000${project.image}`) 
     : (project.cover?.src || '');
     
   // Resolve localized text

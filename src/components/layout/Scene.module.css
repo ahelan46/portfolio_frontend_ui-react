@@ -20,6 +20,18 @@
   height: 100%;
 }
 
+/* tall scrollable scenes: rise over the prior sticky frame, then scroll
+   through their full height so bottom content is never clipped */
+.flow {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+}
+.flow > * {
+  height: auto;
+}
+
 /* pure scroll distance for a scene's interior — paints nothing */
 .runway {
   position: relative;

@@ -12,9 +12,9 @@
   padding: 96px 0;
 }
 .deckMode {
-  height: 100svh;
-  min-height: 640px;
-  padding: 46px 0 0;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(78px, 8.8vh, 92px) 0 0;
   display: flex;
   flex-direction: column;
 }
@@ -62,24 +62,25 @@
 }
 
 /* Short viewports: the heading gives room back to the credential panel
-   rather than squeezing the panel's own content. */
+   rather than squeezing the panel's own content, while still clearing
+   the floating top navbar. */
 @media (max-height: 800px) {
   .deckMode {
-    padding-top: 30px;
+    padding-top: clamp(74px, 8.5vh, 84px);
   }
   .h2 {
     margin-top: 8px;
-    font-size: clamp(30px, 4.6vh, 52px);
+    font-size: clamp(28px, 4.4vh, 48px);
   }
   .lede {
-    margin-top: 9px;
+    margin-top: 8px;
     font-size: 13px;
     max-width: 520px;
   }
   /* the heading now costs less, so the panel reclaims that height.
      `.deckMode` prefix keeps this ahead of the base .stage rule below. */
   .deckMode .stage {
-    --panel-w: clamp(340px, min(58vw, calc((100vh - 270px) * 1.6)), 980px);
+    --panel-w: clamp(320px, min(56vw, calc((100vh - 335px) * 1.6)), 980px);
   }
   /* and the panel's own rhythm tightens so the record still fits */
   .band {
@@ -101,7 +102,7 @@
     display: none; /* the heading alone still names the section */
   }
   .deckMode .stage {
-    --panel-w: clamp(340px, min(58vw, calc((100vh - 215px) * 1.6)), 980px);
+    --panel-w: clamp(300px, min(56vw, calc((100vh - 275px) * 1.6)), 980px);
   }
 }
 
@@ -238,8 +239,8 @@
 /* credential record — the fields a real certificate carries */
 .record {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 0 clamp(16px, 2.2vw, 34px);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: 8px clamp(16px, 2.2vw, 34px);
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid currentColor;
@@ -258,7 +259,7 @@
   font-size: 11.5px;
   font-weight: 600;
   opacity: 0.92;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .verifyLink {
   display: inline-block;
@@ -272,11 +273,13 @@
 
 /* the certification's own name */
 .title {
-  font-size: clamp(22px, 3vw, 44px);
+  flex: 0 0 auto;
+  font-size: clamp(20px, min(2.6vw, 3.6vh), 38px);
   font-weight: 900;
   letter-spacing: -0.03em;
-  line-height: 1.02;
+  line-height: 1.05;
   text-transform: uppercase;
+  margin-bottom: clamp(10px, 1.5vh, 18px);
 }
 
 /* ---------- detail: focused panel only ---------- */
@@ -387,6 +390,7 @@
 
 /* ---------- foot strip, mirroring the reference's deck footer ---------- */
 .foot {
+  flex: 0 0 auto;
   position: relative;
   z-index: 6;
   display: grid;
@@ -395,7 +399,7 @@
   max-width: var(--max);
   width: 100%;
   margin: 0 auto;
-  padding: 14px 44px 22px;
+  padding: clamp(10px, 1.8vh, 14px) 44px clamp(16px, 2.4vh, 22px);
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 10.5px;
   letter-spacing: 0.16em;

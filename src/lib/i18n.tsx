@@ -38,31 +38,31 @@ export const DICT: Record<string, Entry> = {
 
   /* ---------------- hero ---------------- */
   "hero.kicker": {
-    en: "Software Developer",
-    fr: "Développeur logiciel",
+    en: "Ahelan V · Full-Stack Python & Django Developer",
+    fr: "Ahelan V · Développeur Full-Stack Python & Django",
   },
   "hero.h1a": { en: "Hi, I'm a", fr: "Salut, je suis" },
   "hero.h1aEm": { en: " ", fr: " " },
   "hero.h1b": { en: " ", fr: " " },
   "hero.h1bEm": { en: "isn’t.", fr: "est pas." },
   "hero.sub": {
-    en: "I build digital products end to end — architecture, backend, frontend, systems — with one obsession: writing clean, scalable, and efficient code.",
-    fr: "Je construis des produits numériques de bout en bout — architecture, backend, frontend, systèmes — avec une obsession : écrire un code propre, évolutif et efficace.",
+    en: "Engineering end-to-end web applications with Python, Django REST Framework, React.js, and PostgreSQL — focused on clean APIs, secure authentication, and scalable code.",
+    fr: "Développement d'applications web de bout en bout avec Python, Django REST Framework, React.js et PostgreSQL — axé sur des APIs propres, une authentification sécurisée et un code évolutif.",
   },
   "hero.cta1": { en: "View My Work", fr: "Voir mes projets" },
   "hero.cta2": { en: "Get In Touch", fr: "Contactez-moi" },
   "hero.scroll": { en: "Scroll to Explore", fr: "Faites défiler" },
   "stat.projects": { en: "Projects Completed", fr: "Projets réalisés" },
   "stat.years": { en: "Years of Experience", fr: "Ans d’expérience" },
-  "stat.countries": { en: "Countries Worked With", fr: "Pays collaborés" },
-  "stat.satisfaction": { en: "Client Satisfaction", fr: "Satisfaction client" },
+  "stat.technologies": { en: "Core Technologies", fr: "Technologies clés" },
+  "stat.certifications": { en: "Verified Credentials", fr: "Certifications vérifiées" },
 
   /* ---------------- about ---------------- */
   "about.eyebrow": { en: "About", fr: "À propos" },
-  "about.h2a": { en: "Design is how I think —", fr: "Le design, c’est ma façon de penser —" },
-  "about.h2b": { en: "business is how I", fr: "le business, ma façon de la" },
-  "about.h2Em": { en: "aim", fr: "diriger" },
-  "about.h2c": { en: "it.", fr: "." },
+  "about.h2a": { en: "Engineering full-stack", fr: "Concevoir des logiciels" },
+  "about.h2b": { en: "software built to", fr: "full-stack pensés pour" },
+  "about.h2Em": { en: "scale", fr: "évoluer" },
+  "about.h2c": { en: ".", fr: "." },
   "about.m1": {
     en: "Sophia Antipolis Innovation Hackathon — LockAI",
     fr: "Hackathon Innovation Sophia Antipolis — LockAI",
@@ -80,8 +80,8 @@ export const DICT: Record<string, Entry> = {
     fr: "Tonnes de CO₂ que le produit que je conçois vise à éviter d’ici 2050",
   },
   "about.edu": {
-    en: "MSc International Business · Montpellier Business School · 2024–2026 · Global Market Intelligence · Strategic Leadership · AI in Business",
-    fr: "MSc International Business · Montpellier Business School · 2024–2026 · Intelligence des marchés · Leadership stratégique · IA en entreprise",
+    en: "B.E. Computer Science and Engineering (CGPA: 7.19) · Dr. N.G.P. Institute of Technology, Coimbatore",
+    fr: "B.E. Computer Science and Engineering (CGPA : 7,19) · Dr. N.G.P. Institute of Technology, Coimbatore",
   },
   "about.cta": { en: "Explore My Work", fr: "Découvrir mes projets" },
 
@@ -130,6 +130,7 @@ export const DICT: Record<string, Entry> = {
   "type.Full-time": { en: "Full-time", fr: "Temps plein" },
   "type.Hackathon": { en: "Hackathon", fr: "Hackathon" },
   "type.Freelance": { en: "Freelance", fr: "Freelance" },
+  "type.Webinar": { en: "Webinar", fr: "Webinaire" },
 
   /* ---------------- credentials ---------------- */
   "cert.introLabel": { en: "Introduction", fr: "Introduction" },

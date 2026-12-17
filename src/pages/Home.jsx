@@ -36,7 +36,7 @@ export default function Home() {
           <Hero about={about} />
         </Scene>
 
-        <Scene order={3} id="about">
+        <Scene order={3} id="about" flow>
           <About />
         </Scene>
 
@@ -48,15 +48,15 @@ export default function Home() {
           <DesignStack skills={skills} />
         </Scene>
 
-        <Scene order={6} runway={4.5} id="work">
+        <Scene order={6} runway={7.5} id="work">
           <Work projects={projects} />
         </Scene>
 
-        <Scene order={7} runway={4.4} id="experience">
+        <Scene order={7} runway={5.0} id="experience">
           <Experience />
         </Scene>
 
-        <Scene order={8} runway={3.5} id="credentials">
+        <Scene order={8} runway={4.2} id="credentials">
           <Certifications />
         </Scene>
 
@@ -70,7 +70,7 @@ export default function Home() {
           <ConnectHero />
         </Scene>
 
-        <Scene order={10 + (projects?.length || 0)} id="contact-form" keepOnMobile>
+        <Scene order={10 + (projects?.length || 0)} id="contact-form" flow>
           <ConnectForm />
         </Scene>
       </main>

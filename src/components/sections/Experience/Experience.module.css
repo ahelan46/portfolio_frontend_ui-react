@@ -11,12 +11,12 @@
   padding: 96px 0;
 }
 .deckMode {
-  height: 100svh;
+  height: 100%;
   /* must not exceed the viewport, or the internal centring is computed
      against a taller box and the stack sinks below the fold */
-  min-height: 600px;
+  min-height: 0;
   /* kept tight so the stack lands near the true vertical centre */
-  padding: 76px 0 0;
+  padding: clamp(68px, 7.5vh, 76px) 0 0;
   display: flex;
   flex-direction: column;
 }
@@ -102,7 +102,7 @@
   /* 56vh on a normal desktop; on short viewports it yields to the space the
      header, the receding stack and the foot actually need, so the whole
      composition always fits without clipping */
-  --panel-h: clamp(280px, min(56vh, calc(100vh - 370px)), 620px);
+  --panel-h: clamp(240px, min(54vh, calc(100vh - 390px)), 620px);
   height: calc(var(--panel-h) + 150px);
   transform-style: preserve-3d;
   transform: rotateX(6deg);
@@ -370,6 +370,7 @@
 
 /* ---------- foot ---------- */
 .foot {
+  flex: 0 0 auto;
   position: relative;
   z-index: 5;
   display: grid;
@@ -379,7 +380,7 @@
   max-width: var(--max);
   width: 100%;
   margin: 0 auto;
-  padding: 14px 44px 24px;
+  padding: clamp(10px, 1.8vh, 14px) 44px clamp(16px, 2.4vh, 24px);
 }
 .count {
   font-size: 12px;

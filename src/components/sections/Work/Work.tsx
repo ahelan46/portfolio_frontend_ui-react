@@ -132,7 +132,7 @@ export default function Work({ projects = PROJECTS }: { projects?: any[] }) {
                   {p.image ? (
                     <img
                       className={styles.coverPhoto}
-                      src={p.image.startsWith('http') ? p.image : `http://localhost:8000${p.image}`}
+                      src={p.image.startsWith('http') || p.image.startsWith('/images/') ? p.image : `http://localhost:8000${p.image}`}
                       alt={p.title}
                       loading="lazy"
                     />
@@ -215,7 +215,7 @@ export default function Work({ projects = PROJECTS }: { projects?: any[] }) {
         <span className={styles.count}>01 / {pad(projects.length)}</span>
         <div className={styles.dots}>
           {projects.map((p, i) => (
-            <span key={p.slug} className={`${styles.dot} ${i === 0 ? styles.dotOn : ""}`} />
+            <span key={p.id || p.slug || i} className={`${styles.dot} ${i === 0 ? styles.dotOn : ""}`} />
           ))}
         </div>
         <span className={styles.hint}>{t("work.hint")}</span>

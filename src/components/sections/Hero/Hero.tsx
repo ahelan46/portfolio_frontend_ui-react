@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { FolderGit2, Briefcase, Layers, Award } from "lucide-react";
 
 import { gsap, prefersReducedMotion, EASE } from "@/lib/gsap";
 import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
 import styles from "./Hero.module.css";
 import { useLang } from "@/lib/i18n";
+import { PROJECTS } from "@/content/projects";
+import { CERTS } from "@/content/certificates";
 
-
+const HERO_ROLES = [
+  "Software Developer",
+  "Full-Stack Developer",
+  "Django Developer",
+  "Backend Engineer",
+];
 
 /* ambient particles — position (vw/vh %), size px, tone */
 const PARTICLES = [
@@ -20,13 +28,13 @@ const PARTICLES = [
   { x: 86, y: 82, s: 4, accent: false },
 ];
 
-function StatCard({ n, suffix, label, icon }: { n: number; suffix: string; label: string; icon: string }) {
+function StatCard({ n, suffix, label, icon }: { n: number; suffix: string; label: string; icon: ReactNode }) {
   return (
     <div className={styles.statCard}>
-      <img className={styles.statIcon} src={icon} alt="" aria-hidden="true" />
+      <span className={styles.statIcon} aria-hidden="true">{icon}</span>
       <div className={styles.statNum} data-count={n}>
         <span>0</span>
-        <i>{suffix}</i>
+        {suffix ? <i>{suffix}</i> : null}
       </div>
       <div className={styles.statLabel}>{label}</div>
     </div>
@@ -37,13 +45,18 @@ export default function Hero({ about }: { about?: any }) {
   const root = useRef<HTMLElement>(null);
   const { t } = useLang();
 
+  const projectsCount = PROJECTS.length || about?.projects_completed || 14;
+  const yearsCount = about?.years_of_experience || 2;
+  const techCount = 10;
+  const certsCount = CERTS.length || 6;
+
   const STATS_LEFT = [
-    { n: about?.projects_completed || 20, suffix: "+", key: "stat.projects", icon: "/images/icons/projects.png" },
-    { n: about?.years_of_experience || 5, suffix: "+", key: "stat.years", icon: "/images/icons/years.png" },
+    { n: projectsCount, suffix: "+", key: "stat.projects", icon: <FolderGit2 size={17} strokeWidth={2.2} /> },
+    { n: yearsCount, suffix: "+", key: "stat.years", icon: <Briefcase size={17} strokeWidth={2.2} /> },
   ];
   const STATS_RIGHT = [
-    { n: about?.countries_worked_with || 10, suffix: "+", key: "stat.countries", icon: "/images/icons/countries.png" },
-    { n: about?.client_satisfaction || 100, suffix: "%", key: "stat.satisfaction", icon: "/images/icons/satisfaction.png" },
+    { n: techCount, suffix: "+", key: "stat.technologies", icon: <Layers size={17} strokeWidth={2.2} /> },
+    { n: certsCount, suffix: "+", key: "stat.certifications", icon: <Award size={17} strokeWidth={2.2} /> },
   ];
 
   useEffect(() => {
@@ -131,17 +144,13 @@ export default function Hero({ about }: { about?: any }) {
         });
       });
 
-      /* ---------- Mouse: layered parallax + a breath of portrait tilt ---------- */
+      /* ---------- Mouse: layered parallax ---------- */
       const layers = gsap.utils.toArray<HTMLElement>("[data-depth]");
       const setters = layers.map((layer) => ({
         depth: Number(layer.dataset.depth),
         x: gsap.quickTo(layer, "x", { duration: 1.1, ease: "power3.out" }),
         y: gsap.quickTo(layer, "y", { duration: 1.1, ease: "power3.out" }),
       }));
-      const portraitEl = el.querySelector(`.${styles.portrait}`);
-      const tilt = portraitEl
-        ? gsap.quickTo(portraitEl, "rotation", { duration: 1.4, ease: "power3.out" })
-        : null;
       const onMove = (e: MouseEvent) => {
         const cx = (e.clientX / window.innerWidth - 0.5) * 2;
         const cy = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -149,7 +158,6 @@ export default function Hero({ about }: { about?: any }) {
           s.x(cx * s.depth * 80);
           s.y(cy * s.depth * 44);
         });
-        tilt?.(cx * 1.2);
       };
       window.addEventListener("mousemove", onMove);
 
@@ -192,7 +200,7 @@ export default function Hero({ about }: { about?: any }) {
         <p className={styles.kicker}>{t("hero.kicker")}</p>
         <h1 className={styles.h1}>
           <span className={styles.row}>
-            {t("hero.h1a")} <em className={styles.serif}><Typewriter words={["Creator", "UI Designer", "Tester", "Web Developer"]} /></em>
+            {t("hero.h1a")} <em className={styles.serif}><Typewriter words={HERO_ROLES} /></em>
           </span>
         </h1>
         <p className={styles.sub}>{t("hero.sub")}</p>
@@ -221,7 +229,7 @@ export default function Hero({ about }: { about?: any }) {
           <img
             className={styles.portrait}
             src="/images/ahelan.jpg.png"
-            alt="Ahelan Kumar Reddy — Software Developer"
+            alt="Ahelan V — Full-Stack Python & Django Developer"
             width="554"
             height="573"
             data-depth="0.03"

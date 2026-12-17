@@ -274,6 +274,7 @@
 
 /* the drawer is a mobile affordance only */
 @media (min-width: 901px) {
+  .right,
   .sheet {
     display: none;
   }

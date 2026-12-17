@@ -6,12 +6,12 @@
 .hero {
   position: relative;
   background: #fff; /* opaque, so the layer above covers it cleanly */
-  height: auto;
+  height: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-top: 96px;
+  padding-top: clamp(78px, 8.8vh, 96px);
 }
 
 /* ---------- ambient composition ---------- */
@@ -74,9 +74,10 @@
 
 /* ---------- Head ---------- */
 .head {
+  flex: 0 0 auto;
   text-align: center;
   z-index: 5;
-  padding: 20px 24px 0;
+  padding: clamp(8px, 1.5vh, 20px) 24px 0;
 }
 /* plain eyebrow — no pill, no box; the headline owns the stage */
 .kicker {
@@ -88,9 +89,9 @@
 }
 
 .h1 {
-  margin-top: 22px;
+  margin-top: clamp(10px, 1.8vh, 22px);
   font-weight: 900;
-  font-size: clamp(46px, 6.6vw, 100px);
+  font-size: clamp(38px, min(5.6vw, 7.6vh), 86px);
   letter-spacing: -0.035em;
   line-height: 1.02;
 }
@@ -108,10 +109,10 @@
 }
 
 .sub {
-  margin: 22px auto 0;
+  margin: clamp(10px, 1.6vh, 22px) auto 0;
   max-width: 560px;
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -119,7 +120,7 @@
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin-top: 26px;
+  margin-top: clamp(14px, 2vh, 26px);
 }
 .play {
   font-size: 9px;
@@ -128,14 +129,14 @@
 
 /* ---------- Stage row ---------- */
 .stageRow {
-  flex: 1;
+  flex: 1 1 0;
   display: grid;
-  grid-template-columns: 1fr minmax(420px, 600px) 1fr;
+  grid-template-columns: 1fr minmax(300px, 560px) 1fr;
   align-items: end;
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
-  padding: 30px 44px 0;
+  padding: clamp(12px, 2.2vh, 30px) 44px 0;
   min-height: 0;
   z-index: 1;
 }
@@ -143,8 +144,8 @@
 .side {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 76px;
+  gap: clamp(14px, 2vh, 24px);
+  padding-bottom: clamp(26px, 5vh, 74px);
   z-index: 5;
 }
 .sideL {
@@ -160,7 +161,7 @@
   border-radius: 16px;
   border: 1px solid rgba(20, 20, 20, 0.05);
   box-shadow: 0 18px 44px -14px rgba(20, 20, 20, 0.1);
-  padding: 18px 22px;
+  padding: clamp(12px, 1.8vh, 18px) clamp(16px, 1.8vw, 22px);
   width: 196px;
   will-change: transform;
 }
@@ -177,9 +178,14 @@
   transform: rotate(-2.5deg) translateX(18px);
 }
 .statIcon {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 46, 15, 0.08);
+  color: var(--accent);
   margin-bottom: 9px;
 }
 .statNum {
@@ -209,27 +215,31 @@
   justify-content: center;
   align-items: flex-end;
   height: 100%;
-  min-height: 480px;
-  padding-bottom: 24px;
+  min-height: 0;
+  padding-bottom: clamp(24px, 3.6vh, 42px);
 }
 .arch {
   position: absolute;
-  bottom: 24px;
+  bottom: clamp(24px, 3.6vh, 42px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(450px, 78%);
-  height: min(88%, 540px);
+  height: min(82%, 460px);
+  width: auto;
+  aspect-ratio: 5 / 6;
+  max-width: min(440px, 78%);
   background: #f4f4f5;
   border-radius: 320px 320px 26px 26px;
   z-index: 1;
 }
 .archLine {
   position: absolute;
-  bottom: 38px;
+  bottom: calc(clamp(24px, 3.6vh, 42px) + 14px);
   left: 50%;
   transform: translateX(-50%) translateX(-16px);
-  width: min(450px, 78%);
-  height: min(88%, 540px);
+  height: min(82%, 460px);
+  width: auto;
+  aspect-ratio: 5 / 6;
+  max-width: min(440px, 78%);
   border: 1.2px solid #e6e6e8;
   border-radius: 320px 320px 26px 26px;
   z-index: 0;
@@ -238,8 +248,10 @@
 .portrait {
   position: relative;
   z-index: 3;
-  width: min(450px, 78%);
-  height: min(88%, 540px);
+  height: min(82%, 460px);
+  width: auto;
+  aspect-ratio: 5 / 6;
+  max-width: min(440px, 78%);
   object-fit: cover;
   object-position: center 20%;
   border-radius: 320px 320px 26px 26px;
@@ -328,11 +340,12 @@
 
 /* ---------- bottom: one quiet cue ---------- */
 .scrollCue {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 20px 0 26px;
+  padding: clamp(10px, 1.6vh, 18px) 0 clamp(14px, 2.6vh, 28px);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -358,9 +371,11 @@
 }
 
 /* ============ Responsive ============ */
-@media (max-width: 1180px) {
+@media (max-width: 1000px) {
   .hero {
+    height: auto;
     padding-top: 104px;
+    padding-bottom: 16px;
     gap: 34px;
   }
   .stageRow {
@@ -386,16 +401,22 @@
     order: 1;
     min-height: 0;
     margin-top: 6px;
-    padding-bottom: 0;
+    padding-bottom: 24px;
   }
-  .arch,
+  .arch {
+    bottom: 24px;
+    height: auto;
+    width: min(360px, 80vw);
+  }
   .archLine {
-    bottom: 0;
+    bottom: 36px;
+    height: auto;
+    width: min(360px, 80vw);
   }
   .portrait {
     height: auto;
     max-height: 54vh;
-    max-width: min(360px, 80vw);
+    width: min(360px, 80vw);
   }
   .annot,
   .stackLabel,

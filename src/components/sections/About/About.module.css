@@ -3,12 +3,13 @@
 .about {
   position: relative;
   background: #fff;
+  padding-top: 88px;
 }
 
 .wrap {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 120px 60px 130px;
+  padding: 56px 60px 110px;
 }
 
 /* ---------- header ---------- */
@@ -235,12 +236,20 @@
 
 /* ---------- education + next ---------- */
 .edu {
-  margin-top: 56px;
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   font-size: 14.5px;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 .edu b {
   color: var(--ink);
+  font-weight: 700;
+  margin-right: 6px;
 }
 .next {
   margin-top: 34px;

@@ -36,7 +36,7 @@ export interface Role {
   id: number;
   company: string;
   role: string;
-  type: "Internship" | "Full-time" | "Hackathon" | "Freelance";
+  type: "Internship" | "Full-time" | "Hackathon" | "Freelance" | "Webinar";
   location: string;
   period: string;
   summary: string;

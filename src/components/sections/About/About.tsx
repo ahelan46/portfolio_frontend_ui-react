@@ -144,7 +144,7 @@ export default function About() {
             <div className={styles.profileCircle}></div>
             {aboutData.profile_image ? (
               <img 
-                src={aboutData.profile_image.startsWith('http') ? aboutData.profile_image : `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}${aboutData.profile_image}`} 
+                src={aboutData.profile_image.startsWith('http') || aboutData.profile_image.startsWith('/images/') ? aboutData.profile_image : `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}${aboutData.profile_image}`} 
                 className={styles.profileImg} 
                 alt="Profile" 
               />
@@ -181,9 +181,22 @@ export default function About() {
           ))}
         </div>
 
-        <p className={styles.edu}>
-          {isFr && aboutData.fr_education_text ? aboutData.fr_education_text : aboutData.education_text}
-        </p>
+        <div className={styles.edu}>
+          <p>
+            <b>Education:</b>{" "}
+            {isFr && aboutData.fr_education_text ? aboutData.fr_education_text : aboutData.education_text}
+          </p>
+          {aboutData.core_stack_text && (
+            <p>
+              <b>Core Stack:</b> {aboutData.core_stack_text}
+            </p>
+          )}
+          {aboutData.internship_text && (
+            <p>
+              <b>Experience:</b> {aboutData.internship_text}
+            </p>
+          )}
+        </div>
 
         <div className={styles.next}>
           <Button href="#work" variant="dark" size="sm" arrow>

@@ -63,6 +63,35 @@ export const EXPERIENCES: Role[] = [
   },
   {
     id: 3,
+    company: "Brand Monk Academy · NSDC",
+    role: "Agentic AI Webinar Participant",
+    type: "Webinar",
+    location: "Online · National Skill Development Corporation",
+    period: "30 Oct 2026",
+    summary:
+      "Participated in the Agentic AI Webinar hosted by Brand Monk Academy in association with NSDC (National Skill Development Corporation). Explored autonomous AI agents, tool-calling architectures, and real-world agentic workflows.",
+    achievements: [
+      "Explored autonomous agent design, multi-step reasoning, and prompt orchestration",
+      "Earned attested participation credential (ID: SMAPARMQ07615269)"
+    ],
+    outcome: "Foundations in Agentic AI & autonomous workflows",
+    skills: ["Agentic AI", "AI Agents", "Prompt Engineering", "Automation"],
+    color: "#7C3AED",
+    fg: "light",
+    logo_image: "/images/issuers/brandmonk.svg",
+    logo_variant: "plate",
+    logo_aspect: 1,
+    logo_placement: "right",
+    fr_role: "Participant au Webinaire Agentic AI",
+    fr_summary: "Participation au webinaire Agentic AI organisé par Brand Monk Academy avec la NSDC. Exploration des agents IA autonomes et des workflows intelligents.",
+    fr_outcome: "Bases en IA agentique et automatisation",
+    fr_achievements: [
+      "Exploration de la conception d'agents autonomes et du raisonnement multi-étapes",
+      "Obtention du certificat vérifié (ID : SMAPARMQ07615269)"
+    ]
+  },
+  {
+    id: 4,
     company: "E-Cell, IIT Bombay",
     role: "Entrepreneurship Bootcamp Participant",
     type: "Hackathon",
@@ -93,7 +122,7 @@ export const EXPERIENCES: Role[] = [
     ]
   },
   {
-    id: 4,
+    id: 5,
     company: "United Institute of Technology",
     role: "Hackathon Competitor",
     type: "Hackathon",
@@ -124,7 +153,7 @@ export const EXPERIENCES: Role[] = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     company: "Coimbatore Institute of Technology",
     role: "Mechnotron 2K26 Participant",
     type: "Hackathon",

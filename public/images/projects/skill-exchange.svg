@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="seBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="55%" stop-color="#FAF5FF"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+    <filter id="seShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1E1B4B" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#seBg)"/>
+  <circle cx="130" cy="490" r="145" fill="#DDD6FE" opacity="0.5"/>
+  <circle cx="690" cy="110" r="150" fill="#FECDD3" opacity="0.45"/>
+
+  <!-- Main App Window -->
+  <g filter="url(#seShadow)">
+    <rect x="76" y="74" width="648" height="452" rx="22" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="1.5"/>
+  </g>
+  <!-- Top Bar -->
+  <rect x="76" y="74" width="648" height="62" rx="22" fill="#FAF5FF"/>
+  <rect x="76" y="114" width="648" height="22" fill="#FAF5FF"/>
+  <line x1="76" y1="136" x2="724" y2="136" stroke="#EDE9FE" stroke-width="1.5"/>
+  <circle cx="118" cy="105" r="14" fill="#7C3AED"/>
+  <path d="M112 102h10l-3-3M124 108h-10l3 3" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="111" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1E1B4B">Skill Exchange</text>
+  <rect x="546" y="91" width="150" height="28" rx="14" fill="#7C3AED"/>
+  <text x="621" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">96% Skill Match</text>
+
+  <!-- Two-way Match Hero Card -->
+  <rect x="104" y="158" width="592" height="148" rx="18" fill="#1E1B4B"/>
+  <text x="128" y="188" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#C4B5FD">PEER-TO-PEER SKILL SWAP</text>
+
+  <!-- Left Offer -->
+  <rect x="128" y="206" width="224" height="78" rx="14" fill="#312E81"/>
+  <text x="146" y="232" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#A5B4FC">TEACHING</text>
+  <text x="146" y="258" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">Python &amp; Django</text>
+
+  <!-- Swap Arrows -->
+  <circle cx="400" cy="245" r="22" fill="#F43F5E"/>
+  <path d="M391 240h18l-4-4M409 250h-18l4 4" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Want -->
+  <rect x="448" y="206" width="224" height="78" rx="14" fill="#312E81"/>
+  <text x="466" y="232" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FDA4AF">LEARNING</text>
+  <text x="466" y="258" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">UI / UX Design</text>
+
+  <!-- Bottom Two Cards: Mentor Matches & Progress -->
+  <rect x="104" y="326" width="286" height="174" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="1.2"/>
+  <text x="126" y="356" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#1E1B4B">Active Student Mentors</text>
+
+  <rect x="126" y="374" width="242" height="50" rx="12" fill="#FFFFFF"/>
+  <circle cx="152" cy="399" r="14" fill="#7C3AED"/>
+  <text x="152" y="404" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">AV</text>
+  <text x="176" y="395" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1B4B">Aarav V.</text>
+  <text x="176" y="412" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">React · Figma</text>
+  <rect x="302" y="388" width="54" height="22" rx="11" fill="#EDE9FE"/>
+  <text x="329" y="403" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">Book</text>
+
+  <rect x="126" y="434" width="242" height="50" rx="12" fill="#FFFFFF"/>
+  <circle cx="152" cy="459" r="14" fill="#F43F5E"/>
+  <text x="152" y="464" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">SN</text>
+  <text x="176" y="455" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1B4B">Sneha N.</text>
+  <text x="176" y="472" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">SQL · Data Viz</text>
+  <rect x="302" y="448" width="54" height="22" rx="11" fill="#FFE4E6"/>
+  <text x="329" y="463" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#BE123C" text-anchor="middle">Booked</text>
+
+  <!-- Right Learning Progress -->
+  <rect x="410" y="326" width="286" height="174" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="432" y="356" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#1E1B4B">Exchange Progress</text>
+
+  <text x="432" y="388" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#475569">Frontend Prototyping</text>
+  <text x="674" y="388" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7C3AED" text-anchor="end">82%</text>
+  <rect x="432" y="398" width="242" height="10" rx="5" fill="#F1F5F9"/>
+  <rect x="432" y="398" width="198" height="10" rx="5" fill="#7C3AED"/>
+
+  <text x="432" y="438" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#475569">Backend APIs</text>
+  <text x="674" y="438" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#F43F5E" text-anchor="end">68%</text>
+  <rect x="432" y="448" width="242" height="10" rx="5" fill="#F1F5F9"/>
+  <rect x="432" y="448" width="164" height="10" rx="5" fill="#F43F5E"/>
+
+  <rect x="432" y="472" width="110" height="18" rx="9" fill="#F3E8FF"/>
+  <text x="487" y="485" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">12 Sessions Done</text>
+  <rect x="552" y="472" width="122" height="18" rx="9" fill="#FFE4E6"/>
+  <text x="613" y="485" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#BE123C" text-anchor="middle">Peer Verified</text>
+</svg>
